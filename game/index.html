@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lullock — a slow puzzle for switching off</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Lullock night sky puzzle"></canvas>
+
+<div id="hud">
+  <div id="dots" class="hidden" aria-label="Stars settled"></div>
+  <button id="btn-sound" type="button" aria-pressed="true">sound on</button>
+</div>
+
+<div id="hint" class="hidden">Drag the ring slowly, or tap the arrows — settle each star into its matching socket.</div>
+
+<div id="controls" class="hidden">
+  <button id="btn-left" type="button" aria-label="Turn the ring left">‹</button>
+  <button id="btn-right" type="button" aria-label="Turn the ring right">›</button>
+</div>
+
+<div id="breath-label" class="hidden">breathe in…</div>
+
+<div id="overlay-title" class="overlay">
+  <div class="moon-mark" aria-hidden="true">☾</div>
+  <h1>Lullock</h1>
+  <p class="sub">a slow puzzle for switching off</p>
+  <p class="how">Turn the ring. Settle the stars, one by one, into the sockets that match them. The night dims as you go, and ends with slow breathing. No score. No timer. Nothing to lose.</p>
+  <button id="btn-begin" type="button">Begin</button>
+  <p class="fine">Headphones help. Sound starts when you begin.</p>
+</div>
+
+<div id="overlay-night" class="overlay hidden">
+  <div class="moon-mark" aria-hidden="true">☾</div>
+  <h1>Good night.</h1>
+  <p class="sub">The stars are settled. Sleep well.</p>
+  <button id="btn-again" type="button">Begin again</button>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

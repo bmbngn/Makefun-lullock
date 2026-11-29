@@ -1,0 +1,189 @@
+/* Lullock: calm, low-contrast, readable as the night darkens. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0d1f;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #e8e4d8;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+.hidden { display: none !important; }
+
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 16px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#dots {
+  display: flex;
+  gap: 9px;
+  padding-top: 10px;
+  padding-left: 4px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 228, 216, 0.55);
+  background: transparent;
+}
+
+.dot.filled {
+  background: #f6d8a8;
+  border-color: #f6d8a8;
+  box-shadow: 0 0 8px rgba(246, 216, 168, 0.8);
+}
+
+#btn-sound {
+  pointer-events: auto;
+  background: rgba(20, 26, 54, 0.55);
+  color: #cfd6ee;
+  border: 1px solid rgba(190, 200, 235, 0.35);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 108px;
+  text-align: center;
+  padding: 0 24px;
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(232, 228, 216, 0.75);
+  z-index: 4;
+  pointer-events: none;
+}
+
+#controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  z-index: 5;
+}
+
+#controls button {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 200, 235, 0.4);
+  background: rgba(20, 26, 54, 0.55);
+  color: #e8e4d8;
+  font-size: 34px;
+  line-height: 1;
+  cursor: pointer;
+  padding-bottom: 4px;
+}
+
+#breath-label {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  text-align: center;
+  font-size: 26px;
+  font-style: italic;
+  color: rgba(232, 228, 216, 0.85);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  z-index: 6;
+  background: rgba(7, 10, 24, 0.25);
+}
+
+.moon-mark {
+  font-size: 54px;
+  line-height: 1;
+  color: #f6e2b2;
+  margin-bottom: 8px;
+}
+
+.overlay h1 {
+  font-size: 58px;
+  font-weight: normal;
+  letter-spacing: 0.14em;
+  margin: 0 0 6px;
+  color: #f6e2b2;
+}
+
+.overlay .sub {
+  font-size: 19px;
+  font-style: italic;
+  color: rgba(232, 228, 216, 0.85);
+  margin: 0 0 22px;
+}
+
+.overlay .how {
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(232, 228, 216, 0.78);
+  margin: 0 0 30px;
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+.overlay button {
+  background: #f6d8a8;
+  color: #1c2340;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 46px;
+  font-size: 19px;
+  font-family: Georgia, serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 0 28px rgba(246, 216, 168, 0.35);
+}
+
+.overlay .fine {
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgba(232, 228, 216, 0.55);
+  font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@media (max-width: 560px) {
+  .overlay h1 { font-size: 44px; }
+  #hint { bottom: 118px; font-size: 14px; }
+  #breath-label { font-size: 22px; }
+}
